@@ -39,6 +39,8 @@ def execute(appdir, name=None, python_version=None, linux_tag=None,
             extra_data=None, no_packaging=None):
     '''Build a Python application using a base AppImage
     '''
+    # Keep the CLI override separate from the filenames used while bundling.
+    output_name = name
 
     if base_image is None:
         # Download releases meta data
@@ -321,7 +323,9 @@ def execute(appdir, name=None, python_version=None, linux_tag=None,
 
 
         # Build the new AppImage
-        fullname = '{:}-{:}'.format(application_name, platform.machine())
+        if output_name is None:
+            output_name = application_name
+        fullname = '{:}-{:}'.format(output_name, platform.machine())
         if no_packaging:
             copy_tree('AppDir', Path(pwd) / fullname)
         else:

@@ -95,7 +95,7 @@ def main():
     build_app_parser.add_argument('-l', '--linux-tag',
         help='linux compatibility tag (e.g. manylinux1_x86_64)')
     build_app_parser.add_argument('-n', '--name',
-        help='application name')
+        help='override the output name before the architecture suffix')
     build_app_parser.add_argument('--no-packaging',
         help='do not package the app', action='store_true')
     build_app_parser.add_argument('--python-tag',

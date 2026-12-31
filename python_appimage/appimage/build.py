@@ -1,6 +1,7 @@
 import os
 import platform
 import re
+import shlex
 import subprocess
 import sys
 
@@ -29,7 +30,7 @@ def build_appimage(appdir=None, *, arch=None, destination=None):
         arch = platform.machine()
     cmd = ['ARCH=' + arch, appimagetool, '--no-appstream', appdir]
     if destination is not None:
-        cmd.append(destination)
+        cmd.append(shlex.quote(destination))
     cmd = ' '.join(cmd)
 
     debug('SYSTEM', cmd)
